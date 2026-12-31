@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typequarry · Fluid type scales</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23fff0d6'%3E%3Crect width='40' height='40' rx='8' fill='%23ac351e'/%3E%3Cg transform='translate(4 4) scale(.8)'%3E%3Cpath d='M5 6h30v10h-2c-1-6-3-7-10-7v21l5 2v2H12v-2l5-2V9c-7 0-9 1-10 7H5z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>Type<i>quarry</i></h1>
+  <p>Fluid type scales</p>
+  <button id="code">View CSS</button><button class="solid" id="copy">Copy CSS <span aria-hidden="true">↗</span></button>
+</header>
+<main>
+<section class="studio">
+  <div class="topline">
+    <div class="mode"><button data-mode="book" aria-pressed="true">Specimen</button><button data-mode="list" aria-pressed="false">Type scale</button></div>
+    <label for="view">Viewport</label><output id="meter" for="view"></output>
+  </div>
+  <div class="desk">
+    <div id="frame">
+      <article id="book" aria-label="Typography preview">
+        <div class="issue"><span>Natural studies</span><span>№ 07</span></div>
+        <h2 id="title" contenteditable="plaintext-only" spellcheck="false" aria-label="Edit the sample title" role="textbox">Tidal Atlas</h2>
+        <div id="wave" aria-hidden="true"></div>
+        <h3>The pull of the moon</h3>
+        <p>Twice a day, water slips between the rocks and covers the path to the island. At low tide the first stones appear again, polished by sand and salt.</p>
+      </article>
+    </div>
+    <div id="list" hidden></div>
+  </div>
+  <div class="track">
+    <button data-width="360" aria-label="Preview at 360 pixels">360</button>
+    <input id="view" type="range" min="360" max="1440" step="1" value="960">
+    <button data-width="1440" aria-label="Preview at 1440 pixels">1440</button>
+  </div>
+  <div id="proof">
+    <div class="spread"><h2>Title line breaks</h2><button id="autofit">Fit on one line ↗</button></div>
+    <div id="intervals" aria-label="Sampled title wrapping ranges"></div>
+    <span id="result" role="status"></span>
+  </div>
+</section>
+<aside>
+  <div class="spread"><h2>Settings</h2><button id="reset">Reset</button></div>
+  <label for="family">Preview font</label>
+  <select id="family"><option value="Georgia, 'Times New Roman', serif">Book serif</option><option value="Arial, Helvetica, sans-serif">Grotesk</option><option value="ui-monospace, monospace">Monospace</option></select>
+  <div class="importRow"><button id="import">＋ Try a local font</button><span>WOFF2 · TTF · OTF</span></div>
+  <input type="file" id="font" hidden accept=".woff2,.ttf,.otf,.woff">
+  <span id="fontStatus" role="status"></span>
+  <div class="choices" aria-label="Starting scales">
+    <button data-preset="0" aria-pressed="true">Editorial</button>
+    <button data-preset="1" aria-pressed="false">Compact</button>
+    <button data-preset="2" aria-pressed="false">Poster</button>
+  </div>
+  <div id="settings"></div>
+  <p class="note">Click the title to try your own words. Drag the viewport slider to see how all nine sizes change.</p>
+</aside>
+</main>
+<dialog id="source">
+  <div class="spread"><h2>CSS variables</h2><button id="close">Close ×</button></div>
+  <p>Paste into your stylesheet. Try <code>font-size: var(--text-4xl)</code> on a heading.</p>
+  <textarea readonly aria-label="CSS variables" spellcheck="false"></textarea>
+  <button class="solid" id="save">Download CSS ↓</button>
+</dialog>
+<div id="status" role="status"></div>
+<div id="lab" aria-hidden="true"></div>
+<script src="scale.js"></script><script src="editor.js"></script><script src="proof.js"></script>
+</html>
